@@ -1,0 +1,40 @@
+{
+    "name": "chuil/vcard-qr",
+    "description": "Generador de códigos QR con tarjeta de contacto (vCard 3.0) hecho con CodeIgniter 4",
+    "license": "MIT",
+    "type": "project",
+    "keywords": [
+        "codeigniter4",
+        "qrcode",
+        "vcard",
+        "qr-generator"
+    ],
+    "require": {
+        "php": "^8.2",
+        "chillerlan/php-qrcode": "^4.3",
+        "codeigniter4/framework": "^4.7"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9",
+        "mikey179/vfsstream": "^1.6",
+        "phpunit/phpunit": "^9.1"
+    },
+    "autoload": {
+        "exclude-from-classmap": [
+            "**/Database/Migrations/**"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Support\\": "tests/_support"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
