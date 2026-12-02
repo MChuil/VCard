@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VCard QR · Genera tu tarjeta de contacto</title>
+    <meta name="description" content="Genera gratis un código QR con tu tarjeta de contacto (vCard). Escanéalo con el móvil y guarda el contacto al instante.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="<?= base_url('favicon.ico') ?>" sizes="48x48">
+    <link rel="icon" href="<?= base_url('favicon.svg') ?>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="<?= base_url('apple-touch-icon.png') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,11 +33,8 @@
     <!-- Header -->
     <header class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-6 py-4">
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>
-                </svg>
-            </div>
+            <img src="<?= base_url('favicon.svg') ?>" alt="" width="36" height="36" class="h-9 w-9">
+
             <span class="text-lg font-semibold tracking-tight text-slate-900">VCard QR</span>
         </div>
     </header>
@@ -40,18 +42,47 @@
     <main class="mx-auto max-w-6xl px-6 py-10 lg:py-14">
 
         <!-- Intro -->
-        <div class="mb-10 max-w-2xl">
-            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Crea tu tarjeta de contacto en QR</h1>
-            <p class="mt-3 text-base text-slate-600">
-                Completa tus datos y genera un código QR. Al escanearlo con la cámara del móvil, tu contacto se guarda en la agenda al instante.
-            </p>
-        </div>
+        <section class="mb-12 grid items-center gap-10 lg:mb-16 lg:grid-cols-2">
+            <div>
+                <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/20">
+                    Gratis · Sin registro
+                </span>
+                <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">Crea tu tarjeta de contacto en QR</h1>
+                <p class="mt-4 text-base text-slate-600 sm:text-lg">
+                    Completa tus datos y genera un código QR. Al escanearlo con la cámara del móvil, tu contacto se guarda en la agenda al instante.
+                </p>
+                <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+                    <li class="flex items-center gap-2.5">
+                        <svg class="h-5 w-5 flex-none text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Compatible con iPhone y Android, sin instalar nada
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <svg class="h-5 w-5 flex-none text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Ideal para eventos, ferias y reuniones de networking
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <svg class="h-5 w-5 flex-none text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Tus datos no se guardan en ningún servidor
+                    </li>
+                </ul>
+                <a href="#frmQRCode" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">
+                    Crear mi QR
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </a>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-200/60 via-violet-200/40 to-transparent blur-2xl"></div>
+                <img src="<?= base_url('assets/images/hero.jpg') ?>" width="1200" height="669"
+                     alt="Dos personas en un evento: una muestra en su móvil un código QR con sus datos de contacto y la otra lo escanea con la cámara"
+                     class="aspect-[16/10] w-full rounded-2xl object-cover shadow-xl ring-1 ring-slate-900/10">
+            </div>
+        </section>
 
         <div class="grid gap-8 lg:grid-cols-5">
 
             <!-- Form -->
             <form id="frmQRCode" method="post" action="<?= base_url('qr') ?>"
-                  class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-3">
+                  class="scroll-mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-3">
 
                 <!-- Personal -->
                 <fieldset>

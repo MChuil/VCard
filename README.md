@@ -2,6 +2,10 @@
 
 Mini aplicación en **CodeIgniter 4** que genera un **código QR con una tarjeta de contacto (vCard 3.0)**. Al escanear el QR con la cámara del móvil, el teléfono ofrece guardar los datos directamente como un nuevo contacto.
 
+**🔗 Demo en vivo: [vcard.miguelchuil.com](https://vcard.miguelchuil.com)**
+
+![Una persona escanea con su móvil el QR de contacto que le muestra otra](public/assets/images/hero.jpg)
+
 ## ¿Cómo funciona?
 
 1. En la página principal (`/`) se rellena un formulario con los datos de contacto.
